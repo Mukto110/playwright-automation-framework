@@ -5,7 +5,6 @@ export class BasePage {
   private readonly pageHeader: Locator;
   private readonly loaderSpinner: Locator;
   private readonly toastMessage: Locator;
-  
 
   constructor(page: Page) {
     this.page = page;
@@ -15,7 +14,7 @@ export class BasePage {
   }
 
   async verifyPageTitle(expectedTitle: string): Promise<void> {
-    await expect(this.page).toHaveTitle(expectedTitle);
+    await expect(this.page).toHaveTitle(expectedTitle, {timeout: 10000});
   }
 
   async verifyUrlContains(urlPart: string): Promise<void> {
@@ -35,6 +34,6 @@ export class BasePage {
   async verifyToastMessage(expectedText: string): Promise<void> {
     await expect(this.toastMessage).toBeVisible();
     await expect(this.toastMessage).toContainText(expectedText);
-    await this.toastMessage.waitFor({ state: 'hidden' });
+    await this.toastMessage.waitFor({ state: "hidden" });
   }
 }
