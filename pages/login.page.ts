@@ -7,6 +7,9 @@ export class LoginPage extends BasePage{
   private readonly userNameInputField: Locator;
   private readonly passwordInputField: Locator;
   private readonly loginButton: Locator;
+  private readonly errorMessage: Locator;
+  private readonly emptyUserNameFieldError: Locator;
+  private readonly emptyPasswordFieldError: Locator;
 
   constructor(page: Page) {
     super(page);
@@ -15,17 +18,31 @@ export class LoginPage extends BasePage{
     this.userNameInputField = page.getByRole("textbox", { name: "Username" });
     this.passwordInputField = page.getByRole("textbox", { name: "Password" });
     this.loginButton = page.getByRole('button', { name: 'Login' });
+    this.errorMessage = page.getByText('Invalid credentials');
+    this.emptyUserNameFieldError = page.getByText('Required').first();
+    this.emptyPasswordFieldError = page.getByText('Required').nth(1);
   }
 
   async navigateToLoginPage(): Promise<void> {
     await this.page.goto("auth/login");
-    await expect(this.loginHeader).toBeVisible();
+    await expect(this.loginHeader).toBeVisible({timeout: 60000});
   }
 
-  async login(username: string, password: string): Promise<void> {
+  async submitLoginForm(username: string, password: string): Promise<void> {
     await this.userNameInputField.fill(username);
     await this.passwordInputField.fill(password);
     await this.loginButton.click();
-    await this.verifyPageHeader('Dashboard');
+  }
+
+  get errorMessageLocator() {
+    return this.errorMessage;
+  }
+
+  get emptyUserNameFieldErrorLocator() {
+    return this.emptyUserNameFieldError;
+  }
+
+  get emptyPasswordFieldErrorLocator() {
+    return this.emptyPasswordFieldError;
   }
 }
