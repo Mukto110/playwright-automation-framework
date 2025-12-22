@@ -1,7 +1,7 @@
 import { Page, Locator, expect } from "@playwright/test";
 import { BasePage } from "./base.page";
 
-export class LoginPage extends BasePage{
+export class LoginPage extends BasePage {
   protected readonly page: Page;
   private readonly loginHeader: Locator;
   private readonly userNameInputField: Locator;
@@ -17,15 +17,23 @@ export class LoginPage extends BasePage{
     this.loginHeader = page.getByRole("heading", { name: "Login" });
     this.userNameInputField = page.getByRole("textbox", { name: "Username" });
     this.passwordInputField = page.getByRole("textbox", { name: "Password" });
-    this.loginButton = page.getByRole('button', { name: 'Login' });
-    this.errorMessage = page.getByText('Invalid credentials');
-    this.emptyUserNameFieldError = page.getByText('Required').first();
-    this.emptyPasswordFieldError = page.getByText('Required').nth(1);
+    this.loginButton = page.getByRole("button", { name: "Login" });
+    this.errorMessage = page.getByText("Invalid credentials");
+    this.emptyUserNameFieldError = page
+      .locator(".oxd-input-group", {
+        has: page.getByRole("textbox", { name: "Username" }),
+      })
+      .locator(".oxd-input-field-error-message");
+    this.emptyPasswordFieldError = page
+      .locator(".oxd-input-group", {
+        has: page.getByRole("textbox", { name: "Password" }),
+      })
+      .locator(".oxd-input-field-error-message");
   }
 
-  async navigateToLoginPage(): Promise<void> {
+  async navigate(): Promise<void> {
     await this.page.goto("auth/login");
-    await expect(this.loginHeader).toBeVisible({timeout: 60000});
+    await expect(this.loginHeader).toBeVisible();
   }
 
   async submitLoginForm(username: string, password: string): Promise<void> {

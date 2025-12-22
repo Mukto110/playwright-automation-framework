@@ -1,5 +1,6 @@
-import { test as base, Page } from '@playwright/test';
+import { test as base, expect, Page } from '@playwright/test';
 import { LoginPage } from '../pages/login.page';
+import { AuthFlow } from "../flows/auth.flow";
 import { ENV } from '../config/env.config';
 
 
@@ -13,10 +14,9 @@ export const test = base.extend<MyFixtures>({
     await use(new LoginPage(page));
   },
 
-  adminUserPage: async ({ page, loginPage }, use) => {
-    await loginPage.navigateToLoginPage();
-    await loginPage.login(ENV.ADMIN_USER, ENV.ADMIN_PASS);
-    // Hand over the logged in page to the test as logged in state
+  adminUserPage: async ({ page }, use) => {
+    const authFlow = new AuthFlow(page);
+    await authFlow.loginAsAdmin(ENV.ADMIN_USER, ENV.ADMIN_PASS);
     await use(page);
   },
 });

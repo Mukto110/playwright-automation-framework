@@ -3,7 +3,7 @@ import { test, expect } from "../../fixtures/base.fixture";
 
 test.describe("Login Functionality", () => {
   test.beforeEach(async ({ loginPage }) => {
-    await loginPage.navigateToLoginPage();
+    await loginPage.navigate();
   });
 
   test("TC_Login_001: Successfull Login with valid credentials", async ({
@@ -39,8 +39,8 @@ test.describe("Login Functionality", () => {
         await expect(loginPage.emptyUserNameFieldErrorLocator).toHaveText('Required');
     });
     await test.step('Verify password field error message visibility and text', async () => {
-        await expect(loginPage.emptyUserNameFieldErrorLocator).toBeVisible();
-        await expect(loginPage.emptyUserNameFieldErrorLocator).toHaveText('Required');
+        await expect(loginPage.emptyPasswordFieldErrorLocator).toBeVisible();
+        await expect(loginPage.emptyPasswordFieldErrorLocator).toHaveText('Required');
     });
-  })
+  });
 });
