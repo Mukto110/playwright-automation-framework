@@ -1,9 +1,17 @@
-export const ENV = {
-    BASE_URL: process.env.BASE_URL!,
-    ADMIN_USER: process.env.ORANGE_USERNAME!,
-    ADMIN_PASS: process.env.ORANGE_PASSWORD!,
+import dotenv from 'dotenv';
+
+dotenv.config();
+
+function requireEnv(name: string): string {
+  const value = process.env[name];
+  if (!value) {
+    throw new Error(`Missing required environment variable: ${name}`);
+  }
+  return value;
 }
 
-if (!ENV.BASE_URL) {
-    throw new Error("ERROR: BASE_URL is not defined in .env file");
-}
+export const env = {
+  BASE_URL: process.env.BASE_URL || requireEnv('BASE_URL'),
+  USERNAME: requireEnv('ORANGE_USERNAME'),
+  PASSWORD: requireEnv('ORANGE_PASSWORD'),
+};

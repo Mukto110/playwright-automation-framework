@@ -1,56 +1,33 @@
-import { Page, Locator, expect } from "@playwright/test";
+import { Page, Locator } from "@playwright/test";
 import { BasePage } from "./base.page";
+import { Routes } from "../config/routes";
+import { env } from "../config/env.config";
 
 export class LoginPage extends BasePage {
-  protected readonly page: Page;
-  private readonly loginHeader: Locator;
-  private readonly userNameInputField: Locator;
-  private readonly passwordInputField: Locator;
-  private readonly loginButton: Locator;
-  private readonly errorMessage: Locator;
-  private readonly emptyUserNameFieldError: Locator;
-  private readonly emptyPasswordFieldError: Locator;
+  readonly loginHeader: Locator;
+  readonly usernameInput: Locator;
+  readonly passwordInput: Locator;
+  readonly loginButton: Locator;
+  readonly errorMessage: Locator;
 
   constructor(page: Page) {
     super(page);
-    this.page = page;
+
     this.loginHeader = page.getByRole("heading", { name: "Login" });
-    this.userNameInputField = page.getByRole("textbox", { name: "Username" });
-    this.passwordInputField = page.getByRole("textbox", { name: "Password" });
+    this.usernameInput = page.locator("input[name='username']");
+    this.passwordInput = page.getByRole("textbox", { name: "password" });
     this.loginButton = page.getByRole("button", { name: "Login" });
     this.errorMessage = page.getByText("Invalid credentials");
-    this.emptyUserNameFieldError = page
-      .locator(".oxd-input-group", {
-        has: page.getByRole("textbox", { name: "Username" }),
-      })
-      .locator(".oxd-input-field-error-message");
-    this.emptyPasswordFieldError = page
-      .locator(".oxd-input-group", {
-        has: page.getByRole("textbox", { name: "Password" }),
-      })
-      .locator(".oxd-input-field-error-message");
   }
 
   async navigate(): Promise<void> {
-    await this.page.goto("auth/login");
-    await expect(this.loginHeader).toBeVisible();
+    await this.page.goto(env.BASE_URL);
+    await this.page.waitForURL(new RegExp(Routes.LOGIN));
   }
 
-  async submitLoginForm(username: string, password: string): Promise<void> {
-    await this.userNameInputField.fill(username);
-    await this.passwordInputField.fill(password);
+  async login(username: string, password: string): Promise<void> {
+    await this.usernameInput.fill(username);
+    await this.passwordInput.fill(password);
     await this.loginButton.click();
-  }
-
-  get errorMessageLocator() {
-    return this.errorMessage;
-  }
-
-  get emptyUserNameFieldErrorLocator() {
-    return this.emptyUserNameFieldError;
-  }
-
-  get emptyPasswordFieldErrorLocator() {
-    return this.emptyPasswordFieldError;
   }
 }

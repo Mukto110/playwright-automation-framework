@@ -1,39 +1,34 @@
-import { Page, Locator, expect } from "@playwright/test";
+import { Page, Locator } from "@playwright/test";
 
-export class BasePage {
+export abstract class BasePage {
   protected readonly page: Page;
-  private readonly pageHeader: Locator;
-  private readonly loaderSpinner: Locator;
-  private readonly toastMessage: Locator;
+
+  protected readonly _header: Locator;
+  protected readonly _loader: Locator;
+  protected readonly _toast: Locator;
 
   constructor(page: Page) {
     this.page = page;
-    this.pageHeader = page.locator(".oxd-topbar-header-breadcrumb-module");
-    this.loaderSpinner = page.locator(".oxd-loading-spinner");
-    this.toastMessage = page.locator(".oxd-toast");
-  }
-
-  async verifyPageTitle(expectedTitle: string): Promise<void> {
-    await expect(this.page).toHaveTitle(expectedTitle, {timeout: 10000});
-  }
-
-  async verifyUrlContains(urlPart: string): Promise<void> {
-    await expect(this.page).toHaveURL(new RegExp(urlPart));
-  }
-
-  async verifyPageHeader(name: string): Promise<void> {
-    await expect(this.pageHeader).toHaveText(name);
+    this._header = page.locator(".oxd-topbar-header-breadcrumb-module");
+    this._loader = page.locator(".oxd-loading-spinner");
+    this._toast = page.locator(".oxd-toast");
   }
 
   async waitForLoader(): Promise<void> {
-    if (await this.loaderSpinner.isVisible()) {
-      await this.loaderSpinner.waitFor({ state: "hidden" });
+    if (await this._loader.isVisible()) {
+      await this._loader.waitFor({ state: "hidden" });
     }
   }
 
-  async verifyToastMessage(expectedText: string): Promise<void> {
-    await expect(this.toastMessage).toBeVisible();
-    await expect(this.toastMessage).toContainText(expectedText);
-    await this.toastMessage.waitFor({ state: "hidden" });
+  async waitForToastToDisappear(): Promise<void> {
+    await this._toast.waitFor({ state: "hidden" });
+  }
+
+  get header(): Locator {
+    return this._header;
+  }
+
+  get toast(): Locator {
+    return this._toast;
   }
 }

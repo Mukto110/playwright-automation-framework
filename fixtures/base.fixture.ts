@@ -1,24 +1,20 @@
-import { test as base, expect, Page } from '@playwright/test';
-import { LoginPage } from '../pages/login.page';
-import { AuthFlow } from "../flows/auth.flow";
-import { ENV } from '../config/env.config';
+import { test as base } from "@playwright/test";
+import { LoginPage } from "../pages/login.page";
+import { DashboardPage } from "../pages/dashboard.page";
 
-
-type MyFixtures = {
+type BaseFixtures = {
   loginPage: LoginPage;
-  adminUserPage: Page;
+  dashboardPage: DashboardPage;
 };
 
-export const test = base.extend<MyFixtures>({
+export const test = base.extend<BaseFixtures>({
   loginPage: async ({ page }, use) => {
     await use(new LoginPage(page));
   },
 
-  adminUserPage: async ({ page }, use) => {
-    const authFlow = new AuthFlow(page);
-    await authFlow.loginAsAdmin(ENV.ADMIN_USER, ENV.ADMIN_PASS);
-    await use(page);
+  dashboardPage: async ({ page }, use) => {
+    await use(new DashboardPage(page));
   },
 });
 
-export { expect } from '@playwright/test';
+export { expect } from "@playwright/test";
