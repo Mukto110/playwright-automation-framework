@@ -11,7 +11,7 @@ type AuthFixtures = {
 export const test = base.extend<AuthFixtures>({
   authenticatedPage: async ({ browser }, use) => {
     const context = await browser.newContext({
-      storageState: ".storage/admin.json",
+      storageState: ".auth/admin.json",
     });
 
     const page = await context.newPage();

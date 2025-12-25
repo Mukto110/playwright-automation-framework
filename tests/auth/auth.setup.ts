@@ -12,7 +12,7 @@ setup("authenticate as admin", async ({ page }) => {
   await expect(page).toHaveURL(new RegExp(Routes.DASHBOARD));
 
   await page.context().storageState({
-    path: ".storage/admin.json",
+    path: ".auth/admin.json",
   });
 });
 

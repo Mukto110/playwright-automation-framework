@@ -26,7 +26,7 @@ export default defineConfig({
       dependencies: ["setup"],
       use: {
         ...devices["Desktop Chrome"],
-        storageState: ".storage/admin.json",
+        storageState: ".auth/admin.json",
       },
     },
   ],
