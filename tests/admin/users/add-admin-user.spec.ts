@@ -14,7 +14,7 @@ test.describe("Admin > Users > Add User", () => {
     await addUserPage.selectStatusDropdown("Enabled");
     await addUserPage.setPassword("1234567a");
     await addUserPage.submit();
-    await expect(addUserPage.toast).toHaveText(/successfully saved/i);
+    await expect(addUserPage.toastMessage).toHaveText(/successfully saved/i);
     await addUserPage.waitForToastToDisappear();
     const userRow = usersPage.getUserRow("charliebhai4");
     await expect(userRow).toBeVisible();
