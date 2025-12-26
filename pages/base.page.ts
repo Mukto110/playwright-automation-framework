@@ -11,7 +11,7 @@ export abstract class BasePage {
     this.page = page;
     this._header = page.locator(".oxd-topbar-header-breadcrumb-module");
     this._loader = page.locator(".oxd-loading-spinner");
-    this._toast = page.locator(".oxd-toast");
+    this._toast = page.locator(".oxd-toast-content");
   }
 
   async waitForLoader(): Promise<void> {

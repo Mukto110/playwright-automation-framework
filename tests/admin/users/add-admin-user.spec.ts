@@ -9,15 +9,14 @@ test.describe("Admin > Users > Add User", () => {
     await usersPage.clickAddButton();
     await expect(addUserPage.addUserPageHeaderLocator).toBeVisible();
     await addUserPage.fillEmployeNameField("a");
-    await addUserPage.fillUsername("charliebhai3");
+    await addUserPage.fillUsername("charliebhai4");
     await addUserPage.selectUserRole("Admin");
     await addUserPage.selectStatusDropdown("Enabled");
     await addUserPage.setPassword("1234567a");
     await addUserPage.submit();
-    await expect(addUserPage.toast).toBeVisible();
     await expect(addUserPage.toast).toHaveText(/successfully saved/i);
     await addUserPage.waitForToastToDisappear();
-    const userRow = usersPage.getUserRow("charliebhai3");
+    const userRow = usersPage.getUserRow("charliebhai4");
     await expect(userRow).toBeVisible();
   });
 });
