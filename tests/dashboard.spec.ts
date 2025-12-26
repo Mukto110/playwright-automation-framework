@@ -1,4 +1,4 @@
-import { test, expect } from "../../fixtures/auth.fixture";
+import { test, expect } from "../fixtures/auth.fixture";
 
 test("Admin can see dashboard", async ({ authenticatedDashboardPage }) => {
   await test.step("Verify dashboard page loaded", async () => {

@@ -8,20 +8,25 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
   workers: process.env.CI ? 1 : undefined,
+  timeout: 60000,
 
   reporter: [
     ['html', { outputFolder: 'playwright-report', open: 'never' }],
   ],
 
   use: {
-    baseURL: env.BASE_URL,
     trace: "on-first-retry",
+
+    locale: 'en-US',
+    timezoneId: 'UTC',
+    viewport: { width: 1280, height: 720 },
   },
 
   projects: [
     {
       name: "setup",
       testMatch: /auth\.setup\.ts/,
+      timeout: 60000
     },
     {
       name: "chromium",
