@@ -3,7 +3,7 @@ import { BasePage } from "../../base.page";
 
 export class AddUserPage extends BasePage {
   private readonly addUserPageHeader: Locator;
-  private readonly employNameField: Locator;
+  private readonly employeeNameField: Locator;
   private readonly userRoleDropdown: Locator;
   private readonly statusDropdown: Locator;
   private readonly usernameInput: Locator;
@@ -17,7 +17,7 @@ export class AddUserPage extends BasePage {
   constructor(page: Page) {
     super(page);
     this.addUserPageHeader = page.locator("h6", { hasText: "Add User" });
-    this.employNameField = page.getByRole("textbox", {
+    this.employeeNameField = page.getByRole("textbox", {
       name: "Type for hints...",
     });
     this.userRoleDropdown = page
@@ -36,10 +36,11 @@ export class AddUserPage extends BasePage {
     return this.addUserPageHeader;
   }
 
+
   async fillEmployeNameField(value: string): Promise<void> {
-    await this.employNameField.click();
-    await this.employNameField.pressSequentially(value, { delay: 2000 });
-    await this.employNameField
+    await this.employeeNameField.click();
+    await this.employeeNameField.pressSequentially(value, { delay: 2000 });
+    await this.employeeNameField
     const firstResult = this.page.locator(".oxd-autocomplete-option").first();
     await firstResult.waitFor({ state: "visible" });
     await firstResult.click();

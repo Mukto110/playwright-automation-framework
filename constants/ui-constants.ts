@@ -14,4 +14,14 @@ export const UI_CONSTANTS = {
   TOAST_MESSAGES: {
     SUCCESS_SAVE: "Successfully Saved",
   },
+
+  USER_ROLES: {
+    ADMIN: "Admin",
+    ESS: "ESS",
+  },
+
+  USER_STATUS: {
+    ENABLED: "Enabled",
+    DISABLED: "Disabled",
+  },
 } as const;
