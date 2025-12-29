@@ -1,5 +1,4 @@
 import { defineConfig, devices } from "@playwright/test";
-import { env } from "./config/env.config";
 
 export default defineConfig({
   testDir: "./tests",
@@ -14,17 +13,15 @@ export default defineConfig({
   workers: process.env.CI ? 1 : undefined,
   timeout: 60000,
 
-  reporter: [
-    ['html', { outputFolder: 'playwright-report', open: 'never' }],
-  ],
+  reporter: [["list"], ["allure-playwright"], ["html", { open: "never" }]],
 
   use: {
     trace: "on-first-retry",
-    screenshot: 'only-on-failure',
+    screenshot: "only-on-failure",
     headless: true,
 
-    locale: 'en-US',
-    timezoneId: 'UTC',
+    locale: "en-US",
+    timezoneId: "UTC",
     viewport: { width: 1280, height: 720 },
   },
 
@@ -32,7 +29,7 @@ export default defineConfig({
     {
       name: "setup",
       testMatch: /auth\.setup\.ts/,
-      timeout: 60000
+      timeout: 60000,
     },
     {
       name: "chromium",

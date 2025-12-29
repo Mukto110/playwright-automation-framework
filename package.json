@@ -7,6 +7,8 @@
     "test": "npx playwright test",
     "test:ui": "npx playwright test --headed",
     "test:ci": "npx playwright test --retries=2",
+    "allure:generate": "allure generate allure-results --clean -o allure-report",
+    "allure:open": "allure open allure-report",
     "report": "npx playwright show-report",
     "install:browsers": "npx playwright install"
   },
@@ -16,7 +18,9 @@
   "type": "commonjs",
   "devDependencies": {
     "@playwright/test": "^1.57.0",
-    "@types/node": "^25.0.2"
+    "@types/node": "^25.0.2",
+    "allure-commandline": "^2.36.0",
+    "allure-playwright": "^3.4.3"
   },
   "dependencies": {
     "@faker-js/faker": "^10.1.0",
